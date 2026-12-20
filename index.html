@@ -501,7 +501,21 @@
     </div>
   </div>
 
+  <script src="https://www.gstatic.com/firebasejs/10.6.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.6.0/firebase-database-compat.js"></script>
+
   <script>
+    // DÁN CẤU HÌNH FIREBASE REALTIME DATABASE CỦA BẠN VÀO ĐÂY:
+    const FIREBASE_CONFIG = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
     const ADMIN_CODE = "9B1ADMIN";
 
     const EMOJIS = [
@@ -513,6 +527,9 @@
       { key: "hug", icon: "🤗", label: "Ôm" }
     ];
 
+    firebase.initializeApp(FIREBASE_CONFIG);
+    const db = firebase.database();
+
     const state = {
       users: [],
       currentUser: null,
@@ -523,6 +540,30 @@
     let mediaInputMode = "file";
     let uploadedMediaData = "";
     let uploadedMediaType = "image";
+
+    function initRealtimeSync() {
+      db.ref("users").on("value", (snap) => {
+        const raw = snap.val() || {};
+        state.users = Object.values(raw);
+      });
+
+      db.ref("posts").on("value", (snap) => {
+        const raw = snap.val() || {};
+        const list = Object.keys(raw).map((key) => {
+          const item = raw[key];
+          return {
+            ...item,
+            id: item.id || key,
+            reactions: item.reactions || { heart: 0, cry: 0, angry: 0, sad: 0, like: 0, hug: 0 },
+            userReactions: item.userReactions || {},
+            comments: Array.isArray(item.comments) ? item.comments : Object.values(item.comments || {})
+          };
+        });
+        list.sort((a, b) => Number(b.id) - Number(a.id));
+        state.posts = list;
+        renderAll();
+      });
+    }
 
     function renderAll() {
       renderNav();
@@ -642,8 +683,9 @@
         mediaType = document.getElementById("mediaUrlType").value;
       }
 
-      state.posts.unshift({
-        id: Date.now(),
+      const postId = String(Date.now());
+      db.ref("posts/" + postId).set({
+        id: postId,
         author: state.currentUser.displayName,
         authorUsername: state.currentUser.username,
         caption,
@@ -658,7 +700,7 @@
 
       uploadedMediaData = "";
       alert("Đã gửi bài! Bài viết đang chờ Quản trị viên duyệt.");
-      renderAll();
+      renderCreatePost();
     }
 
     function renderAdminPanel() {
@@ -690,8 +732,8 @@
                       <p>${escapeHtml(post.caption)}</p>
                       ${renderMediaElement(post, true)}
                       <div class="admin-actions">
-                        <button class="btn btn-blue" onclick="approvePost(${post.id})">Duyệt bài</button>
-                        <button class="btn btn-red" onclick="deletePost(${post.id})">Xóa bài</button>
+                        <button class="btn btn-blue" onclick="approvePost('${post.id}')">Duyệt bài</button>
+                        <button class="btn btn-red" onclick="deletePost('${post.id}')">Xóa bài</button>
                       </div>
                     </div>
                   `
@@ -702,15 +744,11 @@
     }
 
     function approvePost(postId) {
-      const post = state.posts.find((p) => p.id === postId);
-      if (post) {
-        post.status = "approved";
-        renderAll();
-      }
+      db.ref("posts/" + postId + "/status").set("approved");
     }
 
     function deletePost(postId) {
-      const post = state.posts.find((p) => p.id === postId);
+      const post = state.posts.find((p) => String(p.id) === String(postId));
       if (!post) return;
 
       const isOwner = state.currentUser && post.authorUsername === state.currentUser.username;
@@ -720,8 +758,7 @@
       }
 
       if (confirm("Bạn có chắc muốn xóa bài đăng này không?")) {
-        state.posts = state.posts.filter((p) => p.id !== postId);
-        renderAll();
+        db.ref("posts/" + postId).remove();
       }
     }
 
@@ -746,7 +783,7 @@
             const count = post.reactions[em.key] || 0;
             const isActive = userPicked === em.key ? "active" : "";
             return `
-              <button class="react-btn ${isActive}" onclick="toggleReaction(${post.id}, '${em.key}')">
+              <button class="react-btn ${isActive}" onclick="toggleReaction('${post.id}', '${em.key}')">
                 <span>${em.icon}</span>
                 <span>${em.label}</span>
                 <span>${count}</span>
@@ -768,7 +805,7 @@
 
           const commentBoxHtml = state.currentUser
             ? `
-              <form class="comment-form" onsubmit="handleAddComment(event, ${post.id})">
+              <form class="comment-form" onsubmit="handleAddComment(event, '${post.id}')">
                 <input type="text" id="commentInput-${post.id}" placeholder="Viết bình luận..." required />
                 <button type="submit" class="btn btn-blue">Gửi</button>
               </form>
@@ -787,7 +824,7 @@
                 </div>
                 <div class="post-header-right">
                   <span class="status-pill pill-approved">Đã duyệt</span>
-                  ${canDelete ? `<button class="btn btn-red btn-sm" onclick="deletePost(${post.id})">Xóa bài</button>` : ""}
+                  ${canDelete ? `<button class="btn btn-red btn-sm" onclick="deletePost('${post.id}')">Xóa bài</button>` : ""}
                 </div>
               </div>
 
@@ -821,24 +858,27 @@
         return;
       }
 
-      const post = state.posts.find((p) => p.id === postId);
+      const post = state.posts.find((p) => String(p.id) === String(postId));
       if (!post) return;
 
       const uid = state.currentUser.username;
-      const prevKey = post.userReactions[uid];
+      const reactions = { ...post.reactions };
+      const userReactions = { ...post.userReactions };
+      const prevKey = userReactions[uid];
 
       if (prevKey === emojiKey) {
-        post.reactions[emojiKey] = Math.max(0, (post.reactions[emojiKey] || 1) - 1);
-        delete post.userReactions[uid];
+        reactions[emojiKey] = Math.max(0, (reactions[emojiKey] || 1) - 1);
+        delete userReactions[uid];
       } else {
         if (prevKey) {
-          post.reactions[prevKey] = Math.max(0, (post.reactions[prevKey] || 1) - 1);
+          reactions[prevKey] = Math.max(0, (reactions[prevKey] || 1) - 1);
         }
-        post.reactions[emojiKey] = (post.reactions[emojiKey] || 0) + 1;
-        post.userReactions[uid] = emojiKey;
+        reactions[emojiKey] = (reactions[emojiKey] || 0) + 1;
+        userReactions[uid] = emojiKey;
       }
 
-      renderFeed();
+      db.ref("posts/" + postId + "/reactions").set(reactions);
+      db.ref("posts/" + postId + "/userReactions").set(userReactions);
     }
 
     function handleAddComment(e, postId) {
@@ -852,13 +892,13 @@
       const text = input.value.trim();
       if (!text) return;
 
-      const post = state.posts.find((p) => p.id === postId);
+      const post = state.posts.find((p) => String(p.id) === String(postId));
       if (post) {
-        post.comments.push({
-          author: state.currentUser.displayName,
-          text
-        });
-        renderFeed();
+        const nextComments = [
+          ...post.comments,
+          { author: state.currentUser.displayName, text }
+        ];
+        db.ref("posts/" + postId + "/comments").set(nextComments);
       }
     }
 
@@ -930,7 +970,7 @@
       }
 
       const newUser = { username: u, password: p, displayName: name };
-      state.users.push(newUser);
+      db.ref("users/" + encodeURIComponent(u)).set(newUser);
       state.currentUser = newUser;
       closeModal();
       renderAll();
@@ -967,6 +1007,7 @@
     }
 
     renderAll();
+    initRealtimeSync();
   </script>
 </body>
 </html>
