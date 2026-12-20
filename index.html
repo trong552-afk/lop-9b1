@@ -1,749 +1,972 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KHOẢNH KHẮC 9B1</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kỉ Niệm Lớp 9B1</title>
+  <style>
+    :root {
+      --blue-main: #0284c7;
+      --blue-dark: #0369a1;
+      --blue-light: #e0f2fe;
+      --red: #ef4444;
+      --yellow: #facc15;
+      --pink-purple: linear-gradient(135deg, #ec4899, #8b5cf6);
+      --pink-purple-soft: linear-gradient(135deg, #fbcfe8, #ddd6fe);
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
 
-<style>
-:root {
-  --blue:#2387d0;
-  --yellow:#ffd34e;
-  --green:#55ad69;
-  --pink:#f28bb4;
-  --bg:#f2f8fc;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;font-family:Arial,sans-serif;
-  background:var(--bg);color:#30485d;
-}
-header{
-  text-align:center;padding:55px 15px;
-  color:white;
-  background:linear-gradient(130deg,#2387d0,#55ad69);
-  border-bottom:8px solid var(--yellow);
-}
-header h1{font-size:clamp(28px,5vw,43px);margin:12px 0}
-header p{line-height:1.7}
-.logo{font-size:32px;font-weight:bold}
-nav{
-  display:flex;justify-content:center;flex-wrap:wrap;
-  gap:22px;background:white;padding:17px;
-  position:sticky;top:0;z-index:5;
-  box-shadow:0 2px 10px #0001;
-}
-nav a{text-decoration:none;color:var(--blue);font-weight:bold}
-.container{max-width:1100px;margin:auto;padding:20px}
-.welcome{text-align:center;padding:30px 10px;line-height:1.8}
-h2{color:var(--blue)}
-.panel{
-  background:white;padding:23px;border-radius:16px;
-  margin:22px 0;box-shadow:0 3px 14px #0000000c;
-}
-input,textarea{
-  width:100%;padding:13px;margin:8px 0;
-  border:1px solid #d5e3ed;border-radius:9px;
-  font-size:15px;font-family:inherit;
-}
-textarea{min-height:90px;resize:vertical}
-button{
-  border:0;padding:12px 17px;border-radius:9px;
-  background:var(--blue);color:white;
-  font-weight:bold;cursor:pointer;margin:5px 2px;
-}
-button:hover{filter:brightness(.93)}
-button:disabled{opacity:.5;cursor:wait}
-.green{background:var(--green)}
-.yellow{background:var(--yellow);color:#554000}
-.pink{background:var(--pink)}
-.red{background:#d95363}
-.hidden{display:none!important}
-.message{font-size:14px;line-height:1.5}
-.subtext{font-size:13px;color:#8193a0;line-height:1.6}
-.file-label{
-  display:block;text-align:center;padding:17px;
-  border:2px dashed var(--blue);border-radius:12px;
-  color:var(--blue);font-weight:bold;cursor:pointer;
-}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
-  gap:18px;margin-top:18px;
-}
-.card{
-  background:white;border-radius:14px;overflow:hidden;
-  box-shadow:0 3px 12px #0001;
-  min-width:0;
-}
-.media{
-  width:100%;max-height:340px;
-  object-fit:contain;background:#e9f1f7;display:block;
-}
-.content{padding:15px;overflow-wrap:anywhere}
-.content h3{color:var(--blue);margin-top:0}
-.content p{line-height:1.5}
-.date{font-size:12px;color:#8997a2}
-.status{
-  display:inline-block;padding:6px 10px;
-  border-radius:20px;background:#fff1be;
-  color:#886300;font-size:12px;font-weight:bold;
-}
-.approved{background:#dcf4e2;color:#267b40}
-.rejected{background:#ffe1e4;color:#b52e42}
-.section-title{display:flex;justify-content:space-between}
-footer{
-  text-align:center;padding:30px 15px;
-  background:var(--blue);color:white;
-  border-top:7px solid var(--yellow);margin-top:45px;
-}
-@media(max-width:600px){
-  .container{padding:12px}
-  .panel{padding:17px}
-  nav{gap:14px}
-  nav a{font-size:13px}
-  .grid{grid-template-columns:1fr}
-}
-</style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--blue-main);
+      color: #fff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.25);
+    }
+
+    .nav-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-yellow {
+      background: var(--yellow);
+      color: #1e293b;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 4px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-gradient {
+      background: var(--pink-purple);
+      color: #fff;
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: #1e293b;
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .btn-blue {
+      background: var(--blue-main);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .hero {
+      max-width: 960px;
+      margin: 22px auto 0;
+      padding: 28px 20px;
+      border-radius: 18px;
+      background: var(--pink-purple);
+      color: #fff;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.25);
+      border: 3px solid var(--yellow);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero p {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      color: #fef08a;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 20px auto 50px;
+      padding: 0 16px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      position: relative;
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.08);
+    }
+
+    .panel-gradient-border {
+      border: 2px solid #c084fc;
+    }
+
+    .panel-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .notice {
+      background: var(--blue-light);
+      border-left: 4px solid var(--blue-main);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .notice-warn {
+      background: #fef9c3;
+      border-left: 4px solid var(--yellow);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      outline: none;
+      background: #fff;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--blue-main);
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--blue-main);
+      background: #fff;
+      color: var(--blue-main);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--blue-main);
+      color: #fff;
+    }
+
+    .post-card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #e9d5ff;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .post-header {
+      padding: 14px 18px;
+      background: var(--pink-purple-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .post-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .author-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--blue-main);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      border: 2px solid var(--yellow);
+    }
+
+    .post-time {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .post-caption {
+      padding: 14px 18px 8px;
+      font-size: 0.98rem;
+      white-space: pre-line;
+    }
+
+    .post-media {
+      padding: 0 18px 12px;
+    }
+
+    .post-media img,
+    .post-media video {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid var(--blue-light);
+      background: #000;
+    }
+
+    .reactions-bar {
+      padding: 10px 18px;
+      border-top: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .react-btn {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 5px 11px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.12s ease;
+    }
+
+    .react-btn:hover {
+      border-color: #c084fc;
+      background: #faf5ff;
+    }
+
+    .react-btn.active {
+      background: var(--pink-purple);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .comments-box {
+      padding: 12px 18px 16px;
+      background: #fafafa;
+    }
+
+    .comment-list {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .comment-item {
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border-left: 3px solid var(--blue-main);
+      font-size: 0.9rem;
+    }
+
+    .comment-item strong {
+      color: var(--blue-dark);
+    }
+
+    .comment-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .admin-card {
+      border: 2px dashed var(--red);
+      background: #fff5f5;
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 16px;
+      padding: 22px;
+      border-top: 6px solid var(--blue-main);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      color: var(--blue-dark);
+      font-size: 1.15rem;
+    }
+
+    .close-x {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .pill-pending {
+      background: var(--yellow);
+      color: #1e293b;
+    }
+
+    .pill-approved {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px;
+      font-style: italic;
+    }
+  </style>
 </head>
-
 <body>
 
-<header>
-  <div class="logo">🌻 9B1 🌻</div>
-  <h1>KHOẢNH KHẮC 9B1</h1>
-  <p>Nơi lưu giữ thanh xuân và những kỷ niệm không thể quên!</p>
-  <p>💙 Một thời để nhớ – Một đời để thương 💛</p>
-</header>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <span>9B1 MEMORY</span>
+        <span class="badge-yellow">XANH - ĐỎ - VÀNG - HỒNG TÍM</span>
+      </div>
+      <div class="nav-actions" id="navActions"></div>
+    </div>
+  </header>
 
-<nav>
-  <a href="#home">Trang chủ</a>
-  <a href="#account">Tài khoản</a>
-  <a href="#upload">Đăng bài</a>
-  <a href="#gallery">Album</a>
-  <a href="#admin">Quản trị</a>
-</nav>
+  <section class="hero">
+    <h1>CHÀO MỪNG ĐẾN VỚI 9B1🥰🥰</h1>
+    <p>đây là nơi lưu giữ tất cả kỉ niệm của 9b1</p>
+  </section>
 
-<main class="container" id="home">
+  <main class="container">
+    <section class="panel panel-gradient-border" id="createPostSection"></section>
+    <section class="panel" id="adminSection" style="display: none;"></section>
 
-<section class="welcome">
-  <h2>💚 Chào mừng đến với gia đình 9B1!</h2>
-  <p>
-    Mỗi bức ảnh là một kỷ niệm.
-    Mỗi video là một câu chuyện.
-    Hãy cùng nhau lưu giữ những tháng ngày tuyệt đẹp!
-  </p>
-</section>
+    <section class="panel" id="feedSection">
+      <div class="panel-title">
+        <span>Bảng Tin Kỉ Niệm Đã Duyệt</span>
+        <span id="approvedCount" class="badge-yellow">0 bài</span>
+      </div>
+      <div id="feedList" style="display: grid; gap: 18px;"></div>
+    </section>
+  </main>
 
-<!-- TÀI KHOẢN -->
-<section class="panel" id="account">
-  <h2>👤 Tài khoản thành viên</h2>
-
-  <div id="authArea">
-    <input id="name" placeholder="Họ và tên">
-    <input id="email" type="email" placeholder="Email">
-    <input id="password" type="password" placeholder="Mật khẩu">
-
-    <button class="green" id="register">Đăng ký</button>
-    <button id="login">Đăng nhập</button>
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Tài Khoản 9B1</h3>
+        <button class="close-x" onclick="closeModal()">&times;</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
   </div>
 
-  <div id="userArea" class="hidden">
-    <h3 id="welcomeUser"></h3>
-    <p id="userRole"></p>
-    <button class="pink" id="logout">Đăng xuất</button>
-  </div>
-
-  <p id="authMessage" class="message"></p>
-</section>
-
-<!-- ĐĂNG BÀI -->
-<section class="panel" id="upload">
-  <h2>📤 Chia sẻ kỷ niệm</h2>
-  <p class="subtext">
-    Thành viên cần đăng nhập. Mọi bài đăng đều phải được quản trị viên duyệt.
-  </p>
-
-  <input id="title" placeholder="Tiêu đề kỷ niệm">
-  <textarea id="caption" placeholder="Viết đôi lời về kỷ niệm..."></textarea>
-
-  <label class="file-label" for="files">
-    📷 Chọn hình ảnh hoặc video
-  </label>
-  <input id="files" type="file" accept="image/*,video/*" multiple>
-
-  <p class="subtext">Tối đa 200MB mỗi tệp.</p>
-
-  <button class="green" id="submit">Gửi bài chờ duyệt 💚</button>
-  <p id="uploadMessage" class="message"></p>
-</section>
-
-<!-- BÀI CỦA TÔI -->
-<section class="panel">
-  <h2>📋 Bài đăng của tôi</h2>
-  <div id="myPosts" class="grid">
-    <p>Đăng nhập để xem bài đăng.</p>
-  </div>
-</section>
-
-<!-- ALBUM -->
-<section id="gallery">
-  <h2>📸 Album kỷ niệm 9B1 🌸</h2>
-  <div id="publicPosts" class="grid">
-    <p>Đang tải album...</p>
-  </div>
-</section>
-
-<!-- QUẢN TRỊ -->
-<section class="panel hidden" id="admin">
-  <h2>🛡️ QUẢN TRỊ VIÊN</h2>
-  <p class="subtext">Quản lý và kiểm duyệt bài đăng của thành viên.</p>
-
-  <h3>⏳ Bài đăng chờ duyệt</h3>
-  <div id="pendingPosts" class="grid"></div>
-</section>
-
-</main>
-
-<footer>
-  <h2 style="color:white">🌻 TẬP THỂ LỚP 9B1 🌻</h2>
-  <p>Thanh xuân có nhau – Kỷ niệm mãi còn!</p>
-  <p>© 2026 | KHOẢNH KHẮC 9B1</p>
-</footer>
-
-<script type="module">
-
-// ===================================
-// FIREBASE CONFIG
-// ===================================
-
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-
-import {
-  getAuth, createUserWithEmailAndPassword,
-  signInWithEmailAndPassword, signOut,
-  onAuthStateChanged, updateProfile
-}
-from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-
-import {
-  getFirestore, collection, addDoc,
-  getDoc, doc, updateDoc, deleteDoc,
-  query, where, onSnapshot, serverTimestamp
-}
-from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-
-import {
-  getStorage, ref, uploadBytes,
-  getDownloadURL, getBlob
-}
-from "https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js";
-
-// THAY BẰNG FIREBASE CONFIG CỦA M
-
-const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const storage = getStorage(app);
-
-const $ = id => document.getElementById(id);
-
-let currentUser = null;
-let isAdmin = false;
-let listeners = [];
-
-const MAX_SIZE = 200 * 1024 * 1024;
-
-// ===================================
-// THÔNG BÁO
-// ===================================
-
-function notify(id,text,success=false){
-  $(id).textContent=text;
-  $(id).style.color=success?"#278747":"#d34c5c";
-}
-
-// ===================================
-// ĐĂNG KÝ
-// ===================================
-
-$("register").onclick = async () => {
-  const name=$("name").value.trim();
-  const email=$("email").value.trim();
-  const password=$("password").value;
-
-  if(!name||!email||!password)
-    return notify("authMessage","Vui lòng nhập đầy đủ thông tin!");
-
-  if(password.length<6)
-    return notify("authMessage","Mật khẩu cần ít nhất 6 ký tự!");
-
-  try{
-    const result=await createUserWithEmailAndPassword(
-      auth,email,password
-    );
-
-    await updateProfile(result.user,{displayName:name});
-
-    notify("authMessage","Đăng ký thành công!",true);
-  }catch(e){
-    notify("authMessage","Không thể đăng ký: "+e.message);
-  }
-};
-
-// ===================================
-// ĐĂNG NHẬP
-// ===================================
-
-$("login").onclick = async () => {
-  try{
-    await signInWithEmailAndPassword(
-      auth,
-      $("email").value.trim(),
-      $("password").value
-    );
-    notify("authMessage","Đăng nhập thành công!",true);
-  }catch(e){
-    notify("authMessage","Email hoặc mật khẩu không chính xác!");
-  }
-};
-
-// ===================================
-// ĐĂNG XUẤT
-// ===================================
-
-$("logout").onclick=()=>signOut(auth);
-
-// ===================================
-// KIỂM TRA QUẢN TRỊ
-// ===================================
-
-async function checkAdmin(user){
-  const result=await getDoc(doc(db,"admins",user.uid));
-  return result.exists();
-}
-
-// ===================================
-// THEO DÕI TÀI KHOẢN
-// ===================================
-
-onAuthStateChanged(auth,async user=>{
-
-  listeners.forEach(fn=>fn());
-  listeners=[];
-
-  currentUser=user;
-  isAdmin=false;
-
-  $("authArea").classList.toggle("hidden",!!user);
-  $("userArea").classList.toggle("hidden",!user);
-  $("admin").classList.add("hidden");
-
-  if(user){
-    $("welcomeUser").textContent=
-      "Xin chào, "+(user.displayName||user.email);
-
-    try{
-      isAdmin=await checkAdmin(user);
-
-      $("userRole").textContent=isAdmin
-        ?"🛡️ Quản trị viên"
-        :"🌻 Thành viên 9B1";
-
-      if(isAdmin){
-        $("admin").classList.remove("hidden");
-      }
-
-      listenMyPosts();
-      if(isAdmin)listenPending();
-
-    }catch(e){
-      console.error(e);
-      $("userRole").textContent="Không thể xác minh quyền.";
-    }
-  }else{
-    $("myPosts").textContent="Đăng nhập để xem bài đăng.";
-  }
-
-  listenPublic();
-});
-
-// ===================================
-// GỬI ẢNH VÀ VIDEO
-// ===================================
-
-$("submit").onclick=async()=>{
-
-  if(!currentUser)
-    return notify("uploadMessage","Bạn cần đăng nhập trước!");
-
-  const files=Array.from($("files").files);
-  const title=$("title").value.trim();
-  const caption=$("caption").value.trim();
-
-  if(!files.length)
-    return notify("uploadMessage","Hãy chọn ảnh hoặc video!");
-
-  if(files.length>10)
-    return notify("uploadMessage","Mỗi lần chỉ được chọn tối đa 10 tệp!");
-
-  const invalid=files.find(file=>
-    (!file.type.startsWith("image/")&&
-     !file.type.startsWith("video/"))||
-    file.size>MAX_SIZE
-  );
-
-  if(invalid)
-    return notify("uploadMessage","Tệp không hợp lệ hoặc vượt quá 200MB!");
-
-  $("submit").disabled=true;
-
-  try{
-
-    for(const file of files){
-
-      notify("uploadMessage","Đang tải: "+file.name);
-
-      const post=await addDoc(collection(db,"posts"),{
-        uid:currentUser.uid,
-        author:currentUser.displayName||currentUser.email,
-        title:title||"Kỷ niệm 9B1",
-        caption:caption,
-        fileName:file.name,
-        fileType:file.type.startsWith("video/")?"video":"image",
-        filePath:"",
-        mediaUrl:"",
-        status:"pending",
-        createdAt:serverTimestamp()
-      });
-
-      try{
-
-        const path=
-          `posts/${currentUser.uid}/${post.id}/${crypto.randomUUID()}`;
-
-        const storageRef=ref(storage,path);
-
-        await uploadBytes(storageRef,file,{
-          contentType:file.type
-        });
-
-        const url=await getDownloadURL(storageRef);
-
-        await updateDoc(doc(db,"posts",post.id),{
-          filePath:path,
-          mediaUrl:url
-        });
-
-      }catch(error){
-        await deleteDoc(doc(db,"posts",post.id));
-        throw error;
-      }
-    }
-
-    $("title").value="";
-    $("caption").value="";
-    $("files").value="";
-
-    notify(
-      "uploadMessage",
-      "Đã gửi bài thành công! Hãy chờ quản trị viên duyệt 💚",
-      true
-    );
-
-  }catch(error){
-    console.error(error);
-    notify("uploadMessage","Có lỗi khi đăng bài. Hãy thử lại!");
-  }finally{
-    $("submit").disabled=false;
-  }
-};
-
-// ===================================
-// TẠO THẺ BÀI ĐĂNG
-// ===================================
-
-function createCard(post,mode){
-
-  const card=document.createElement("article");
-  card.className="card";
-
-  const media=document.createElement("div");
-  const content=document.createElement("div");
-  content.className="content";
-
-  const heading=document.createElement("h3");
-  heading.textContent=post.title||"Kỷ niệm 9B1";
-
-  const author=document.createElement("p");
-  author.textContent="👤 "+post.author;
-
-  const caption=document.createElement("p");
-  caption.textContent=post.caption||"";
-
-  const date=document.createElement("p");
-  date.className="date";
-  date.textContent=post.createdAt?.toDate
-    ? "📅 "+post.createdAt.toDate().toLocaleString("vi-VN")
-    : "📅 Đang cập nhật";
-
-  content.append(heading,author,caption,date);
-
-  card.append(media,content);
-
-  if(post.filePath){
-    getDownloadURL(ref(storage,post.filePath))
-    .then(url=>{
-      const element=document.createElement(
-        post.fileType==="video"?"video":"img"
-      );
-
-      element.src=url;
-      element.className="media";
-
-      if(post.fileType==="video"){
-        element.controls=true;
-        element.preload="metadata";
-        element.playsInline=true;
-      }else{
-        element.alt=post.title;
-        element.loading="lazy";
-      }
-
-      media.replaceChildren(element);
-    })
-    .catch(()=>{
-      media.textContent="Không thể tải tệp.";
-    });
-  }
-
-  // TẢI VỀ
-
-  if(mode==="public"){
-
-    const download=document.createElement("button");
-    download.className="green";
-    download.textContent="⬇ Tải về thiết bị";
-
-    download.onclick=async()=>{
-      download.disabled=true;
-
-      try{
-        const blob=await getBlob(ref(storage,post.filePath));
-        const url=URL.createObjectURL(blob);
-
-        const a=document.createElement("a");
-        a.href=url;
-        a.download=post.fileName||"ky-niem-9b1";
-
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-
-        setTimeout(()=>URL.revokeObjectURL(url),60000);
-
-      }catch(e){
-        alert("Không tải được tệp. Hãy thử lại!");
-      }finally{
-        download.disabled=false;
-      }
+  <script>
+    const ADMIN_CODE = "9B1ADMIN";
+
+    const EMOJIS = [
+      { key: "heart", icon: "❤️", label: "Thả tim" },
+      { key: "cry", icon: "😭", label: "Khóc" },
+      { key: "angry", icon: "😡", label: "Giận" },
+      { key: "sad", icon: "😢", label: "Buồn" },
+      { key: "like", icon: "👍", label: "Like" },
+      { key: "hug", icon: "🤗", label: "Ôm" }
+    ];
+
+    const state = {
+      users: [],
+      currentUser: null,
+      isAdmin: false,
+      posts: []
     };
 
-    content.append(download);
-  }
+    let mediaInputMode = "file";
+    let uploadedMediaData = "";
+    let uploadedMediaType = "image";
 
-  // TRẠNG THÁI BÀI CỦA TÔI
-
-  if(mode==="my"){
-    const status=document.createElement("span");
-    status.className="status";
-
-    if(post.status==="approved"){
-      status.classList.add("approved");
-      status.textContent="Đã duyệt";
-    }else if(post.status==="rejected"){
-      status.classList.add("rejected");
-      status.textContent="Đã từ chối";
-    }else{
-      status.textContent="Đang chờ duyệt";
+    function renderAll() {
+      renderNav();
+      renderCreatePost();
+      renderAdminPanel();
+      renderFeed();
     }
 
-    content.append(status);
-  }
+    function renderNav() {
+      const nav = document.getElementById("navActions");
+      let html = "";
 
-  // QUẢN TRỊ
+      if (state.currentUser) {
+        html += `<span style="font-weight:700;">Xin chào, ${escapeHtml(state.currentUser.displayName)}</span>`;
+        html += `<button class="btn btn-outline" onclick="logoutUser()">Đăng xuất</button>`;
+      } else {
+        html += `<button class="btn btn-yellow" onclick="openAuthModal('login')">Đăng nhập</button>`;
+        html += `<button class="btn btn-gradient" onclick="openAuthModal('register')">Đăng ký</button>`;
+      }
 
-  if(mode==="admin"){
+      if (state.isAdmin) {
+        html += `<span class="badge-yellow">Quản trị viên</span>`;
+        html += `<button class="btn btn-red" onclick="logoutAdmin()">Thoát Admin</button>`;
+      } else {
+        html += `<button class="btn btn-outline" onclick="openAuthModal('admin')">Mã Quản trị viên</button>`;
+      }
 
-    const approve=document.createElement("button");
-    approve.className="green";
-    approve.textContent="✓ Duyệt bài";
-    approve.onclick=()=>review(post.id,"approved");
-
-    const reject=document.createElement("button");
-    reject.className="red";
-    reject.textContent="✕ Từ chối";
-    reject.onclick=()=>review(post.id,"rejected");
-
-    content.append(approve,reject);
-  }
-
-  return card;
-}
-
-// ===================================
-// ALBUM CÔNG KHAI
-// ===================================
-
-function listenPublic(){
-
-  const q=query(
-    collection(db,"posts"),
-    where("status","==","approved")
-  );
-
-  const stop=onSnapshot(q,snapshot=>{
-
-    const box=$("publicPosts");
-    box.replaceChildren();
-
-    if(snapshot.empty){
-      box.textContent="Chưa có kỷ niệm nào được duyệt 💛";
-      return;
+      nav.innerHTML = html;
     }
 
-    const posts=snapshot.docs.map(d=>({
-      id:d.id,...d.data()
-    }));
+    function renderCreatePost() {
+      const sec = document.getElementById("createPostSection");
 
-    posts.sort((a,b)=>
-      (b.createdAt?.seconds||0)-
-      (a.createdAt?.seconds||0)
-    );
+      if (!state.currentUser) {
+        sec.innerHTML = `
+          <div class="panel-title">Đăng Ảnh & Video Kỉ Niệm</div>
+          <div class="notice notice-warn">
+            Bạn đang ở chế độ khách nên chỉ có thể <strong>xem ảnh và video</strong>.
+            Vui lòng <strong>Đăng nhập</strong> hoặc <strong>Đăng ký</strong> tài khoản để đăng bài, bình luận và thả cảm xúc.
+          </div>
+        `;
+        return;
+      }
 
-    posts.forEach(p=>box.append(createCard(p,"public")));
+      sec.innerHTML = `
+        <div class="panel-title">
+          <span>Đăng Ảnh hoặc Video Mới (Chờ Quản Trị Viên Duyệt)</span>
+        </div>
+        <form class="form-grid" onsubmit="handleCreatePost(event)">
+          <textarea id="postCaption" placeholder="Viết lời nhắn hoặc mô tả kỉ niệm 9B1..." required></textarea>
 
-  },error=>{
-    console.error(error);
-    $("publicPosts").textContent="Không thể tải album.";
-  });
+          <div class="tabs">
+            <button type="button" class="tab-btn ${mediaInputMode === "file" ? "active" : ""}" onclick="switchMediaMode('file')">Tải ảnh / video từ máy</button>
+            <button type="button" class="tab-btn ${mediaInputMode === "url" ? "active" : ""}" onclick="switchMediaMode('url')">Dán link ảnh / video</button>
+          </div>
 
-  listeners.push(stop);
-}
+          ${
+            mediaInputMode === "file"
+              ? `
+                <input type="file" id="mediaFileInput" accept="image/*,video/*" onchange="handleFileSelect(event)" required />
+                <div id="filePreviewBox"></div>
+              `
+              : `
+                <select id="mediaUrlType" style="padding:10px;border-radius:10px;border:1.5px solid #cbd5e1;">
+                  <option value="image">Ảnh (Image URL)</option>
+                  <option value="video">Video dài hoặc ngắn (Video URL .mp4/.webm)</option>
+                </select>
+                <input type="url" id="mediaUrlInput" placeholder="https://..." required />
+              `
+          }
 
-// ===================================
-// BÀI ĐĂNG CỦA TÔI
-// ===================================
-
-function listenMyPosts(){
-
-  const q=query(
-    collection(db,"posts"),
-    where("uid","==",currentUser.uid)
-  );
-
-  const stop=onSnapshot(q,snapshot=>{
-
-    const box=$("myPosts");
-    box.replaceChildren();
-
-    if(snapshot.empty){
-      box.textContent="Bạn chưa đăng bài nào.";
-      return;
+          <button type="submit" class="btn btn-gradient">Gửi bài (Chờ duyệt)</button>
+        </form>
+      `;
     }
 
-    snapshot.docs.forEach(d=>{
-      box.append(createCard({
-        id:d.id,...d.data()
-      },"my"));
-    });
-
-  },error=>{
-    console.error(error);
-    $("myPosts").textContent="Không thể tải bài đăng.";
-  });
-
-  listeners.push(stop);
-}
-
-// ===================================
-// DANH SÁCH CHỜ DUYỆT
-// ===================================
-
-function listenPending(){
-
-  const q=query(
-    collection(db,"posts"),
-    where("status","==","pending")
-  );
-
-  const stop=onSnapshot(q,snapshot=>{
-
-    const box=$("pendingPosts");
-    box.replaceChildren();
-
-    if(snapshot.empty){
-      box.textContent="Không có bài đăng chờ duyệt.";
-      return;
+    function switchMediaMode(mode) {
+      mediaInputMode = mode;
+      uploadedMediaData = "";
+      renderCreatePost();
     }
 
-    snapshot.docs.forEach(d=>{
-      box.append(createCard({
-        id:d.id,...d.data()
-      },"admin"));
-    });
+    function handleFileSelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      uploadedMediaType = file.type.startsWith("video/") ? "video" : "image";
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        uploadedMediaData = ev.target.result;
+        const box = document.getElementById("filePreviewBox");
+        if (box) {
+          box.innerHTML = uploadedMediaType === "video"
+            ? `<video src="${uploadedMediaData}" controls style="max-height:220px;border-radius:10px;margin-top:6px;"></video>`
+            : `<img src="${uploadedMediaData}" alt="Xem trước" style="max-height:220px;border-radius:10px;margin-top:6px;" />`;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
 
-  },error=>{
-    console.error(error);
-    $("pendingPosts").textContent="Không thể tải danh sách.";
-  });
+    function handleCreatePost(e) {
+      e.preventDefault();
+      if (!state.currentUser) return;
 
-  listeners.push(stop);
-}
+      const caption = document.getElementById("postCaption").value.trim();
+      let mediaUrl = "";
+      let mediaType = "image";
 
-// ===================================
-// DUYỆT HOẶC TỪ CHỐI
-// ===================================
+      if (mediaInputMode === "file") {
+        if (!uploadedMediaData) {
+          alert("Vui lòng chọn ảnh hoặc video.");
+          return;
+        }
+        mediaUrl = uploadedMediaData;
+        mediaType = uploadedMediaType;
+      } else {
+        mediaUrl = document.getElementById("mediaUrlInput").value.trim();
+        mediaType = document.getElementById("mediaUrlType").value;
+      }
 
-async function review(id,status){
+      state.posts.unshift({
+        id: Date.now(),
+        author: state.currentUser.displayName,
+        authorUsername: state.currentUser.username,
+        caption,
+        mediaType,
+        mediaUrl,
+        status: "pending",
+        createdAt: "Vừa xong",
+        reactions: { heart: 0, cry: 0, angry: 0, sad: 0, like: 0, hug: 0 },
+        userReactions: {},
+        comments: []
+      });
 
-  if(!currentUser||!isAdmin){
-    alert("Bạn không có quyền quản trị!");
-    return;
-  }
+      uploadedMediaData = "";
+      alert("Đã gửi bài! Bài viết đang chờ Quản trị viên duyệt.");
+      renderAll();
+    }
 
-  const ok=confirm(
-    status==="approved"
-      ?"Bạn muốn duyệt bài đăng này?"
-      :"Bạn muốn từ chối bài đăng này?"
-  );
+    function renderAdminPanel() {
+      const sec = document.getElementById("adminSection");
+      if (!state.isAdmin) {
+        sec.style.display = "none";
+        return;
+      }
 
-  if(!ok)return;
+      sec.style.display = "block";
+      const pendingPosts = state.posts.filter((p) => p.status === "pending");
 
-  try{
-    await updateDoc(doc(db,"posts",id),{
-      status:status,
-      reviewedAt:serverTimestamp()
-    });
+      sec.innerHTML = `
+        <div class="panel-title">
+          <span>Bảng Quản Trị Viên - Duyệt Bài Đăng</span>
+          <span class="badge-yellow">${pendingPosts.length} bài chờ duyệt</span>
+        </div>
+        ${
+          pendingPosts.length === 0
+            ? `<p class="empty-msg">Hiện không có bài đăng nào đang chờ duyệt.</p>`
+            : pendingPosts
+                .map(
+                  (post) => `
+                    <div class="admin-card" style="margin-bottom:12px;">
+                      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                        <strong>Người đăng: ${escapeHtml(post.author)}</strong>
+                        <span class="status-pill pill-pending">Chờ duyệt</span>
+                      </div>
+                      <p>${escapeHtml(post.caption)}</p>
+                      ${renderMediaElement(post, true)}
+                      <div class="admin-actions">
+                        <button class="btn btn-blue" onclick="approvePost(${post.id})">Duyệt bài</button>
+                        <button class="btn btn-red" onclick="deletePost(${post.id})">Xóa bài</button>
+                      </div>
+                    </div>
+                  `
+                )
+                .join("")
+        }
+      `;
+    }
 
-  }catch(e){
-    console.error(e);
-    alert("Không thể cập nhật bài đăng!");
-  }
-}
+    function approvePost(postId) {
+      const post = state.posts.find((p) => p.id === postId);
+      if (post) {
+        post.status = "approved";
+        renderAll();
+      }
+    }
 
-</script>
+    function deletePost(postId) {
+      const post = state.posts.find((p) => p.id === postId);
+      if (!post) return;
+
+      const isOwner = state.currentUser && post.authorUsername === state.currentUser.username;
+      if (!state.isAdmin && !isOwner) {
+        alert("Bạn không có quyền xóa bài viết này!");
+        return;
+      }
+
+      if (confirm("Bạn có chắc muốn xóa bài đăng này không?")) {
+        state.posts = state.posts.filter((p) => p.id !== postId);
+        renderAll();
+      }
+    }
+
+    function renderFeed() {
+      const feedList = document.getElementById("feedList");
+      const approved = state.posts.filter((p) => p.status === "approved");
+      document.getElementById("approvedCount").textContent = `${approved.length} bài`;
+
+      if (approved.length === 0) {
+        feedList.innerHTML = `<p class="empty-msg">Chưa có bài đăng nào được duyệt.</p>`;
+        return;
+      }
+
+      const actorKey = state.currentUser ? state.currentUser.username : null;
+
+      feedList.innerHTML = approved
+        .map((post) => {
+          const userPicked = actorKey ? post.userReactions[actorKey] : null;
+          const canDelete = state.isAdmin || (actorKey && post.authorUsername === actorKey);
+
+          const reactionButtons = EMOJIS.map((em) => {
+            const count = post.reactions[em.key] || 0;
+            const isActive = userPicked === em.key ? "active" : "";
+            return `
+              <button class="react-btn ${isActive}" onclick="toggleReaction(${post.id}, '${em.key}')">
+                <span>${em.icon}</span>
+                <span>${em.label}</span>
+                <span>${count}</span>
+              </button>
+            `;
+          }).join("");
+
+          const commentsHtml = post.comments.length
+            ? post.comments
+                .map(
+                  (c) => `
+                    <div class="comment-item">
+                      <strong>${escapeHtml(c.author)}:</strong> ${escapeHtml(c.text)}
+                    </div>
+                  `
+                )
+                .join("")
+            : `<div class="post-time" style="margin-bottom:8px;">Chưa có bình luận nào.</div>`;
+
+          const commentBoxHtml = state.currentUser
+            ? `
+              <form class="comment-form" onsubmit="handleAddComment(event, ${post.id})">
+                <input type="text" id="commentInput-${post.id}" placeholder="Viết bình luận..." required />
+                <button type="submit" class="btn btn-blue">Gửi</button>
+              </form>
+            `
+            : `<div class="post-time">Đăng nhập tài khoản để bình luận.</div>`;
+
+          return `
+            <article class="post-card">
+              <div class="post-header">
+                <div class="author-box">
+                  <div class="avatar">${escapeHtml(post.author.charAt(0).toUpperCase())}</div>
+                  <div>
+                    <strong>${escapeHtml(post.author)}</strong>
+                    <div class="post-time">${escapeHtml(post.createdAt)}</div>
+                  </div>
+                </div>
+                <div class="post-header-right">
+                  <span class="status-pill pill-approved">Đã duyệt</span>
+                  ${canDelete ? `<button class="btn btn-red btn-sm" onclick="deletePost(${post.id})">Xóa bài</button>` : ""}
+                </div>
+              </div>
+
+              <div class="post-caption">${escapeHtml(post.caption)}</div>
+              <div class="post-media">${renderMediaElement(post, false)}</div>
+
+              <div class="reactions-bar">${reactionButtons}</div>
+
+              <div class="comments-box">
+                <div class="comment-list">${commentsHtml}</div>
+                ${commentBoxHtml}
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function renderMediaElement(post, small) {
+      const style = small ? "style='max-height:200px;width:auto;max-width:100%;border-radius:10px;'" : "";
+      if (post.mediaType === "video") {
+        return `<video src="${post.mediaUrl}" controls ${style}></video>`;
+      }
+      return `<img src="${post.mediaUrl}" alt="Kỉ niệm 9B1" ${style} />`;
+    }
+
+    function toggleReaction(postId, emojiKey) {
+      if (!state.currentUser) {
+        alert("Bạn cần đăng nhập hoặc đăng ký tài khoản để thả cảm xúc!");
+        openAuthModal("login");
+        return;
+      }
+
+      const post = state.posts.find((p) => p.id === postId);
+      if (!post) return;
+
+      const uid = state.currentUser.username;
+      const prevKey = post.userReactions[uid];
+
+      if (prevKey === emojiKey) {
+        post.reactions[emojiKey] = Math.max(0, (post.reactions[emojiKey] || 1) - 1);
+        delete post.userReactions[uid];
+      } else {
+        if (prevKey) {
+          post.reactions[prevKey] = Math.max(0, (post.reactions[prevKey] || 1) - 1);
+        }
+        post.reactions[emojiKey] = (post.reactions[emojiKey] || 0) + 1;
+        post.userReactions[uid] = emojiKey;
+      }
+
+      renderFeed();
+    }
+
+    function handleAddComment(e, postId) {
+      e.preventDefault();
+      if (!state.currentUser) {
+        alert("Bạn cần đăng nhập để bình luận!");
+        return;
+      }
+
+      const input = document.getElementById(`commentInput-${postId}`);
+      const text = input.value.trim();
+      if (!text) return;
+
+      const post = state.posts.find((p) => p.id === postId);
+      if (post) {
+        post.comments.push({
+          author: state.currentUser.displayName,
+          text
+        });
+        renderFeed();
+      }
+    }
+
+    function openAuthModal(mode) {
+      const backdrop = document.getElementById("authModal");
+      const title = document.getElementById("modalTitle");
+      const body = document.getElementById("modalBody");
+
+      if (mode === "login") {
+        title.textContent = "Đăng Nhập Tài Khoản";
+        body.innerHTML = `
+          <form class="form-grid" onsubmit="handleLogin(event)">
+            <input type="text" id="loginUser" placeholder="Tên đăng nhập" required />
+            <input type="password" id="loginPass" placeholder="Mật khẩu" required />
+            <button type="submit" class="btn btn-blue">Đăng nhập</button>
+          </form>
+        `;
+      } else if (mode === "register") {
+        title.textContent = "Đăng Ký Tài Khoản Mới";
+        body.innerHTML = `
+          <form class="form-grid" onsubmit="handleRegister(event)">
+            <input type="text" id="regName" placeholder="Tên hiển thị (VD: Lan Anh 9B1)" required />
+            <input type="text" id="regUser" placeholder="Tên đăng nhập" required />
+            <input type="password" id="regPass" placeholder="Mật khẩu" required />
+            <button type="submit" class="btn btn-gradient">Đăng ký</button>
+          </form>
+        `;
+      } else if (mode === "admin") {
+        title.textContent = "Xác Thực Quản Trị Viên";
+        body.innerHTML = `
+          <form class="form-grid" onsubmit="handleAdminLogin(event)">
+            <p style="font-size:0.9rem;color:var(--muted);">Nhập mã quản trị viên để duyệt hoặc xóa bài đăng.</p>
+            <input type="password" id="adminCodeInput" placeholder="Nhập mã quản trị viên" required />
+            <button type="submit" class="btn btn-yellow">Xác nhận quản trị viên</button>
+          </form>
+        `;
+      }
+
+      backdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("authModal").classList.remove("open");
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById("loginUser").value.trim();
+      const p = document.getElementById("loginPass").value;
+      const found = state.users.find((x) => x.username === u && x.password === p);
+      if (!found) {
+        alert("Sai tên đăng nhập hoặc mật khẩu!");
+        return;
+      }
+      state.currentUser = found;
+      closeModal();
+      renderAll();
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const u = document.getElementById("regUser").value.trim();
+      const p = document.getElementById("regPass").value;
+
+      if (state.users.some((x) => x.username === u)) {
+        alert("Tên đăng nhập đã tồn tại!");
+        return;
+      }
+
+      const newUser = { username: u, password: p, displayName: name };
+      state.users.push(newUser);
+      state.currentUser = newUser;
+      closeModal();
+      renderAll();
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const code = document.getElementById("adminCodeInput").value.trim();
+      if (code !== ADMIN_CODE) {
+        alert("Mã quản trị viên không đúng!");
+        return;
+      }
+      state.isAdmin = true;
+      closeModal();
+      renderAll();
+    }
+
+    function logoutUser() {
+      state.currentUser = null;
+      renderAll();
+    }
+
+    function logoutAdmin() {
+      state.isAdmin = false;
+      renderAll();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    renderAll();
+  </script>
 </body>
 </html>
-
